@@ -66,13 +66,17 @@ import pandas as pd
 # Case configuration (copied from project/project.yaml when the notebook is built)
 CONFIG = json.loads(r"""{config}""")
 
-# Data: on Kaggle, the attached dataset; elsewhere, CHURN_DATA or the project copy.
+# Data: on Kaggle, the attached dataset (wherever Kaggle mounts it);
+# elsewhere, CHURN_DATA or the project copy.
 CANDIDATES = [
-    "/kaggle/input/telco-customer-churn/WA_Fn-UseC_-Telco-Customer-Churn.csv",
+    *sorted(Path("/kaggle/input").rglob("*Telco*Churn*.csv")),
     os.environ.get("CHURN_DATA", ""),
     "examples/churn/project/data/raw/telco.csv",
 ]
-DATA = next(Path(p) for p in CANDIDATES if p and Path(p).exists())
+found = [Path(p) for p in CANDIDATES if p and Path(p).exists()]
+if not found:
+    raise FileNotFoundError("Add the dataset 'Telco Customer Churn' (BlastChar) as input.")
+DATA = found[0]
 KAGGLE_WORKING = Path("/kaggle/working")
 OUTPUT = Path(os.environ.get("CHURN_OUTPUT", KAGGLE_WORKING if KAGGLE_WORKING.exists() else "."))
 
