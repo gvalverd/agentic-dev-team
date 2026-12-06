@@ -60,6 +60,22 @@ roles:
           - type: backlog_schema
             path: "{output}"
 
+      publication_narrative:
+        name: "Narrativa de una publicación (notebook, artículo)"
+        tier: medium
+        executor: llm
+        validators:
+          - type: markdown_sections
+            path: "{output}"
+            sections: ["Predicting is not deciding", "Validating", "Calibration",
+                       "decision", "Sensitivity", "team of agents", "Limitations"]
+          - type: llm_judge
+            path: "{output}"
+            rubric: rubrics/publicacion.yaml
+            min_score: 4
+          - type: human_approval
+            item: "{id}"
+
   software_architect:
     name: "Arquitecto de software"
     purpose: "Elige la plantilla, registra decisiones y fija contratos entre piezas."
@@ -186,6 +202,19 @@ roles:
         validators:
           - type: command
             run: "python -m agentic_team.utils.deps {project_dir}/pyproject.toml"
+
+      notebook:
+        name: "Notebook generado desde el código"
+        tier: none
+        executor: util:build_notebook
+        validators:
+          - type: command
+            run: "python examples/churn/kaggle/check_notebook.py"
+          - type: metric_threshold
+            path: "{project_dir}/reports/kaggle_check.json"
+            checks:
+              - { key: "error_outputs", op: "==", value: 0 }
+              - { key: "max_abs_diff", op: "<=", value: 0.001 }
 
   ai_engineer:
     name: "Ingeniería de IA"
@@ -339,6 +368,19 @@ roles:
           - type: file_exists
             paths: ["{project_dir}/observability/grafana/dashboards/agentic.json"]
 
+      publish_kaggle:
+        name: "Publicar en Kaggle (privado primero)"
+        tier: none
+        executor: util:kaggle_push
+        validators:
+          - type: file_exists
+            paths: ["{output}/kernel-metadata.json", "{output}/predicting-is-not-deciding.ipynb"]
+          - type: regex_absent
+            root: "{output}"
+            patterns: ["\"key\"\\s*:\\s*\"[0-9a-f]{32}\"", "KAGGLE_KEY\\s*="]
+          - type: human_approval
+            item: "{id}"
+
   compliance:
     name: "Cumplimiento y costes"
     purpose: "Datos personales, AI Act y RGPD, coste."
@@ -370,6 +412,17 @@ roles:
         validators:
           - type: file_exists
             paths: ["{output}"]
+
+      license_attribution:
+        name: "Licencia y atribución de datos y código"
+        tier: none
+        executor: util:license_check
+        validators:
+          - type: markdown_sections
+            path: "{output}"
+            sections: ["Licencia y atribución"]
+          - type: human_approval
+            item: "{id}"
 
   manager:
     name: "Gestión y comunicación"

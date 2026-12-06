@@ -4,3 +4,6 @@ items:
   T01: { approved_by: pendiente, date: null }   # documento funcional
   T02: { approved_by: pendiente, date: null }   # historias de usuario
   T24: { approved_by: pendiente, date: null }   # cumplimiento AI Act y RGPD
+  T31: { approved_by: pendiente, date: null }   # narrativa del notebook
+  T33: { approved_by: pendiente, date: null }   # licencia y atribución
+  T34: { approved_by: pendiente, date: null }   # hacer público el notebook en Kaggle

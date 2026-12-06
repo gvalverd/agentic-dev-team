@@ -6,6 +6,7 @@ aquí se guarda en YAML y los trackers (trackers/) lo sincronizan con Jira o Git
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -26,7 +27,8 @@ class Story(BaseModel):
     def gherkin(cls, items: list[str]) -> list[str]:
         for it in items:
             low = it.lower()
-            if not ("dado" in low and "cuando" in low and "entonces" in low):
+            # "Dado", "Dada", "Dados" o "Dadas", según el sustantivo que sigue
+            if not (re.search(r"\bdad[oa]s?\b", low) and "cuando" in low and "entonces" in low):
                 raise ValueError(f"Criterio sin formato Dado/Cuando/Entonces: {it!r}")
         return items
 

@@ -9,7 +9,7 @@ esta carpeta sale de una petición de tres frases ([`00-brief.md`](00-brief.md))
 |---|---|---|---|
 | T01 | Producto | frontier | [Documento funcional](docs/01-documento-funcional.md) |
 | T02 | Producto | frontier | [Historias con criterios](docs/02-historias-de-usuario.md) |
-| T03 | Producto | medium | [Backlog](backlog.yaml): 6 historias, 30 tareas |
+| T03 | Producto | medium | [Backlog](backlog.yaml): 7 historias, 34 tareas |
 | T04 | Gestión | ML clásico | Previsión de plazo: `project/reports/forecast.json` |
 
 T01 y T02 quedan **pendientes** hasta que una persona las apruebe en
@@ -104,6 +104,12 @@ cd ../.. && agentic run examples/churn/backlog.yaml --mode validate \
 agentic report runs/churn-validate.jsonl
 ```
 
-Cómo se valida cada una de las 30 tareas: [`docs/aprende/08-validacion.md`](../../docs/aprende/08-validacion.md).
+Cómo se valida cada una de las 34 tareas: [`docs/aprende/08-validacion.md`](../../docs/aprende/08-validacion.md).
 Estado final y lectura de resultados: [`docs/05-estado.md`](docs/05-estado.md) y
 [`docs/07-informe-ejecucion.md`](docs/07-informe-ejecucion.md).
+
+## Paso 6. Publicación en Kaggle
+
+El notebook *Predicting is not deciding* se genera desde el código del proyecto y se
+comprueba que reproduce las mismas métricas antes de subirlo, en privado, con la CLI
+de Kaggle. Detalle y pasos: [`kaggle/README.md`](kaggle/README.md).

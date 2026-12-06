@@ -60,6 +60,24 @@ Con estos supuestos la política ahorra unos 2.900 € frente a la mejor trivial
 contacto tan barato frente al valor del cliente, casi compensa llamar a todos; el
 modelo aporta más cuanto más caro es el contacto. Ver `docs/riesgo-funcional.md`.
 
+## Cuándo compensa el modelo: análisis de sensibilidad
+
+`decision.sensitivity` repite la decisión para varios costes de contacto y tasas de
+éxito. Ahorro frente a la mejor política trivial, en porcentaje del coste total:
+
+| Coste por contacto | Éxito 15 % | Éxito 30 % | Éxito 50 % |
+|---|---|---|---|
+| 5 € | 0,5 | 0,4 | 0,4 |
+| 10 € | 1,4 | 1,2 | 1,0 |
+| 20 € | 3,0 | 3,1 | 3,2 |
+| 40 € | 5,5 | 6,5 | 6,8 |
+| 80 € | 1,8 | 10,9 | 14,5 |
+
+Lectura: con contactos baratos, llamar a todos es casi igual de bueno. El modelo vale
+más cuanto más caro es el contacto, salvo que la oferta casi nunca funcione (15 % a
+80 €): entonces lo razonable es no llamar a casi nadie y la diferencia vuelve a bajar.
+Esta tabla es la conversación con negocio antes de desplegar.
+
 ## Tests sin datos reales
 
 Los tests generan clientes **sintéticos** con el mismo esquema (`tests/conftest.py`):

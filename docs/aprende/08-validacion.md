@@ -1,3 +1,58 @@
+# 8. Validación de cada tarea
+
+Una tarea está terminada cuando **pasa su validación**, no cuando el agente dice que
+ha terminado. Este es el corazón del sistema.
+
+## Jerarquía de validadores
+
+De más fiable y barato a menos:
+
+1. **Deterministas**: tests, linters, esquemas, búsqueda de secretos. Siempre dan el
+   mismo resultado. Se usan siempre que se puede.
+2. **Umbrales de métricas** sobre ficheros JSON que produce el propio proyecto.
+3. **Juez LLM con rúbrica cerrada**: para lo que no se puede medir con código
+   (calidad de un documento, de una revisión). Preguntas de sí/no, no notas del 1 al 10.
+4. **Aprobación humana**: para lo que tiene consecuencias de negocio o legales.
+
+## Los 9 validadores (`src/agentic_team/validators/core.py`)
+
+| Tipo | Pasa si… | Ejemplo en el caso |
+|---|---|---|
+| `command` | el comando devuelve 0 | `pytest -k contract`, `ruff --select S` |
+| `file_exists` | los ficheros existen y no están vacíos | estructura de la plantilla |
+| `markdown_sections` | el documento tiene las secciones obligatorias | documento funcional, ADR |
+| `metric_threshold` | cada métrica cumple su umbral | ROC-AUC ≥ 0,80, p95 ≤ 200 ms |
+| `regex_absent` | ningún fichero contiene patrones prohibidos | claves de API, tokens |
+| `conventional_commits` | todos los commits siguen el formato | historial completo |
+| `backlog_schema` | el backlog es válido y sin ciclos | backlog del caso |
+| `llm_judge` | el juez da al menos la puntuación mínima | historias INVEST ≥ 4/5 |
+| `human_approval` | hay aprobación registrada | documento funcional |
+
+## Estados
+
+- `passed`: se cumple.
+- `failed`: no se cumple. En modo `live`, el orquestador reintenta y escala.
+- `pending`: falta algo externo (aprobación o juez sin modelo disponible).
+  **Pendiente no es terminado.**
+- Un validador que lanza un error cuenta como `failed`, nunca como `passed`.
+
+## Un ejemplo de validación que salvó un error
+
+Al añadir la historia HU-06, el esquema del backlog rechazó un criterio que empezaba
+por "Dada la narrativa…": la comprobación solo aceptaba "Dado". Era el validador el que
+estaba mal, no el criterio. Se corrigió para aceptar "Dado, Dada, Dados, Dadas" y se
+añadió un test. Así se mejora el sistema: cada fallo deja un test.
+
+## Por qué el evaluador no es quien construye
+
+El rol `ai_evaluator` escribe las pruebas adversariales y mide la calibración; el
+rol `ai_engineer` construye. Es la misma lógica que la revisión de código: quien
+hace algo es el peor juez de sus propios fallos.
+
+## Tabla completa del caso de churn
+
+Generada con `agentic explain examples/churn/backlog.yaml`:
+
 | Tarea | Rol y tarea | Nivel | Ejecuta | Se valida con |
 |---|---|---|---|---|
 | T01 Documento funcional desde el brief | `product.functional_doc` | frontier | `llm` | secciones: Objetivo, Alcance, Usuarios, Requisitos funcionales, Requisitos no funcionales, Datos, Riesgos, Métricas de éxito<br>juez LLM, rúbrica `documento_funcional.yaml`, mínimo 4<br>aprobación humana registrada |
@@ -27,10 +82,13 @@
 | T15 Riesgos funcionales de la decisión | `manager.functional_risk` | medium | `llm` | secciones: Riesgo, Probabilidad, Impacto, Mitigación |
 | T21 Reglas de seguridad y búsqueda de secretos | `reviewer_security.security_risk` | frontier | `llm` | `python -m ruff check examples/churn/project --select S` devuelve 0<br>ningún fichero con 3 patrones de secretos |
 | T28 Suite completa del proyecto | `qa.run_tests` | none | `util:run_tests` | `python -m pytest examples/churn/project/tests -q` devuelve 0 |
+| T31 Narrativa del notebook: de la predicción a la decisión | `product.publication_narrative` | medium | `llm` | secciones: Predicting is not deciding, Validating, Calibration, decision, Sensitivity, team of agents, Limitations<br>juez LLM, rúbrica `publicacion.yaml`, mínimo 4<br>aprobación humana registrada |
 | T22 Revisión de código del servicio | `reviewer_security.code_review` | frontier | `llm` | juez LLM, rúbrica `revision_codigo.yaml`, mínimo 4 |
+| T32 Notebook autocontenido generado desde el código | `developer.notebook` | none | `util:build_notebook` | `python examples/churn/kaggle/check_notebook.py` devuelve 0<br>en `kaggle_check.json`: error_outputs == 0; max_abs_diff <= 0.001 |
+| T33 Licencia y atribución de datos y código | `compliance.license_attribution` | none | `util:license_check` | secciones: Licencia y atribución<br>aprobación humana registrada |
 | T29 Commits convencionales y CI | `devops.commits_ci` | none | `util:git_flow` | todos los commits siguen Conventional Commits<br>existen: `ci.yml` |
+| T34 Subida privada con la CLI de Kaggle | `devops.publish_kaggle` | none | `util:kaggle_push` | existen: `kernel-metadata.json`, `predicting-is-not-deciding.ipynb`<br>ningún fichero con 2 patrones de secretos<br>aprobación humana registrada |
 | T30 Informe de estado para negocio | `manager.docs_comms` | small | `llm` | secciones: Qué se ha hecho, Qué falta, Riesgos |
-
 
 ## Pruébalo
 

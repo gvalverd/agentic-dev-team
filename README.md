@@ -28,19 +28,35 @@ No se programa con IA desde el chat. Se programa con un proceso:
 Funciona sobre **Claude Code** (subagentes, hooks y comandos), con adaptadores
 generados para **Codex** (`AGENTS.md`) y **Cursor** (reglas).
 
-## El caso: churn de principio a fin
+## El caso: predecir no es decidir
 
-[`examples/churn`](examples/churn/README.md) resuelve un caso de uso de abajo arriba
-con esta estructura: de una petición de tres frases a un modelo validado, una API
-REST, una herramienta MCP y los informes de calidad, rendimiento, cumplimiento y
-plazo. 30 tareas, 13 oleadas, 18 ramas.
+[`examples/churn`](examples/churn/README.md) resuelve el caso clásico de *Telco
+Customer Churn* con esta estructura: de una petición de tres frases a un modelo
+validado, una API REST, una herramienta MCP y un notebook para Kaggle. 34 tareas,
+13 oleadas.
+
+La ROC-AUC (0,84) es la de casi todos los trabajos con estos datos: con ellos, ordenar
+bien a los clientes ya no diferencia. Lo que este caso añade es lo que casi nadie hace:
+
+1. **De la probabilidad a la decisión.** A quién llamar según el coste del contacto y el
+   valor de cada cliente, comparado con llamar a todos y con no llamar a nadie.
+2. **Cuándo compensa el modelo.** Un análisis de sensibilidad muestra que con contactos
+   baratos casi da igual llamar a todos (ahorro ≈ 1 %) y que con contactos caros el
+   modelo ahorra hasta un 11-15 % [supuestos hipotéticos].
+3. **Validar sin engañarse.** Test apartado, validación cruzada estratificada, modelo
+   trivial de referencia y calibración por deciles (desviación máxima 0,076).
+4. **Cumplimiento comprobado.** El género queda fuera y se verifica en el modelo
+   guardado, no en el código.
+5. **Construido por un equipo de agentes.** Cada paso con su rol, su nivel de modelo y
+   su validación, y el notebook de Kaggle generado desde el código y comprobado para
+   que reproduzca exactamente las mismas métricas.
 
 | Resultado (datos reales, test apartado) | Valor |
 |---|---|
 | ROC-AUC en validación cruzada (5 particiones) | 0,846 ± 0,013 |
 | ROC-AUC en test | 0,842 |
 | Diferencia máxima de calibración por decil | 0,076 |
-| Ahorro de la política de contacto frente a la mejor trivial | 2.940 € [con supuestos hipotéticos] |
+| Ahorro frente a la mejor política trivial, contacto a 10 € / a 80 € | 1,2 % / 10,9 % [supuestos hipotéticos] |
 | Latencia p95 de `/predict` (en proceso) | 6 ms |
 | Atributos sensibles en el modelo | 0 |
 
@@ -86,7 +102,7 @@ docs/aprende/      la guía paso a paso
 
 ## Qué es real y qué no
 
-- El código, los tests (47), las métricas y los informes se han ejecutado de verdad.
+- El código, los tests (49), las métricas y los informes se han ejecutado de verdad.
 - Los documentos de definición y revisión los escribió Claude actuando como cada rol
   en una sesión de trabajo. El orquestador valida esos artefactos en modo `validate`.
   El modo `live` con modelos está implementado pero aquí no se ha ejecutado contra
