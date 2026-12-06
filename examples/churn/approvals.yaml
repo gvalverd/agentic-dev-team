@@ -7,3 +7,4 @@ items:
   T31: { approved_by: pendiente, date: null }   # narrativa del notebook
   T33: { approved_by: pendiente, date: null }   # licencia y atribución
   T34: { approved_by: pendiente, date: null }   # hacer público el notebook en Kaggle
+  T38: { approved_by: pendiente, date: null }   # análisis de riesgos de IA

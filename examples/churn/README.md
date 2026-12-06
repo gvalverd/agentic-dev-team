@@ -9,7 +9,7 @@ esta carpeta sale de una petición de tres frases ([`00-brief.md`](00-brief.md))
 |---|---|---|---|
 | T01 | Producto | frontier | [Documento funcional](docs/01-documento-funcional.md) |
 | T02 | Producto | frontier | [Historias con criterios](docs/02-historias-de-usuario.md) |
-| T03 | Producto | medium | [Backlog](backlog.yaml): 7 historias, 34 tareas |
+| T03 | Producto | medium | [Backlog](backlog.yaml): 8 historias, 38 tareas |
 | T04 | Gestión | ML clásico | Previsión de plazo: `project/reports/forecast.json` |
 
 T01 y T02 quedan **pendientes** hasta que una persona las apruebe en
@@ -104,11 +104,20 @@ cd ../.. && agentic run examples/churn/backlog.yaml --mode validate \
 agentic report runs/churn-validate.jsonl
 ```
 
-Cómo se valida cada una de las 34 tareas: [`docs/aprende/08-validacion.md`](../../docs/aprende/08-validacion.md).
+Cómo se valida cada una de las 38 tareas: [`docs/aprende/08-validacion.md`](../../docs/aprende/08-validacion.md).
 Estado final y lectura de resultados: [`docs/05-estado.md`](docs/05-estado.md) y
 [`docs/07-informe-ejecucion.md`](docs/07-informe-ejecucion.md).
 
-## Paso 6. Publicación en Kaggle
+## Paso 6. Qué acción para qué cliente (HU-07)
+
+| Tarea | Rol | Nivel | Entregable |
+|---|---|---|---|
+| T35 | Desarrollo | frontier | `ltv.py`: valor del cliente con la probabilidad mensual de baja |
+| T36 | Ingeniería de IA | frontier | `uplift.py`: experimento simulado, aprendices, política, IPS |
+| T37 | Evaluación de IA | medium | [Diseño del experimento real](docs/09-diseno-experimento.md) |
+| T38 | Cumplimiento | frontier | [Riesgos de IA](docs/10-riesgos-ia.md), con la guía basada en el MIT AI Incident Tracker |
+
+## Paso 7. Publicación en Kaggle
 
 El notebook *Predicting is not deciding* se genera desde el código del proyecto y se
 comprueba que reproduce las mismas métricas antes de subirlo, en privado, con la CLI

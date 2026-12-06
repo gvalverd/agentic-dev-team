@@ -76,6 +76,16 @@ stories:
       - "Dado el notebook generado, cuando se ejecuta de principio a fin sin internet, entonces no hay errores y sus métricas coinciden con reports/metrics.json con diferencia máxima 0,001"
       - "Dada la narrativa, cuando se revisa, entonces cubre decisión, validación, calibración, sensibilidad, cumplimiento, cómo se construyó y limitaciones"
       - "Dado el metadata, cuando se sube a Kaggle, entonces el notebook es privado hasta que una persona apruebe hacerlo público"
+  - id: HU-07
+    title: Qué acción para qué cliente
+    as_a: responsable de retención
+    i_want: saber qué acción (ninguna, oferta, atención prioritaria o llamada de cuidado) cambia la decisión de cada cliente
+    so_that: no gaste en quien se queda igual ni en quien se va igual, y no despierte a quien se iría si le contacto
+    points: 8
+    acceptance:
+      - "Dado el valor de cada cliente y los efectos estimados en el experimento, cuando se elige la acción, entonces la política da más valor que ofrecer a los de más riesgo y más que no hacer nada"
+      - "Dados los perros dormidos de la simulación, cuando se aplica la política, entonces no se les contacta"
+      - "Dada cualquier política, cuando se aplica, entonces nadie recibe menos que el servicio estándar"
 
 tasks:
   # ----------------------------------------------------------------- definición (antes de Jira)
@@ -175,7 +185,7 @@ tasks:
 
   # ----------------------------------------------------------------- publicación (HU-06)
   - { id: T31, story: HU-06, role: product, task: publication_narrative, branch: feat/kaggle,
-      depends_on: [T13, T23], title: "Narrativa del notebook: de la predicción a la decisión", points: 2,
+      depends_on: [T13, T23, T36, T37, T38], title: "Narrativa del notebook: de la predicción a la decisión", points: 2,
       output: examples/churn/kaggle/narrative.md }
   - { id: T32, story: HU-06, role: developer, task: notebook, branch: feat/kaggle,
       depends_on: [T31], title: "Notebook autocontenido generado desde el código", points: 2,
@@ -187,3 +197,16 @@ tasks:
       depends_on: [T32, T33], title: "Subida privada con la CLI de Kaggle", points: 1,
       output: examples/churn/kaggle,
       run: "kaggle kernels push -p examples/churn/kaggle" }
+
+  # ----------------------------------------------------------------- valor y acciones (HU-07)
+  - { id: T35, story: HU-07, role: developer, task: complex_code, branch: feat/uplift,
+      depends_on: [T11], title: "Valor del cliente (LTV) con la probabilidad mensual de baja", points: 2 }
+  - { id: T36, story: HU-07, role: ai_engineer, task: uplift, branch: feat/uplift,
+      depends_on: [T35], title: "Experimento simulado, aprendices de uplift y política por cliente", points: 5,
+      run: "python -m churn.uplift" }
+  - { id: T37, story: HU-07, role: ai_evaluator, task: experiment_design, branch: feat/uplift,
+      depends_on: [T36], title: "Diseño del experimento aleatorio real", points: 2,
+      output: examples/churn/docs/09-diseno-experimento.md }
+  - { id: T38, story: HU-07, role: compliance, task: ai_risk, branch: feat/uplift,
+      depends_on: [T36], title: "Riesgos de IA de las acciones por cliente", points: 2,
+      output: examples/churn/docs/10-riesgos-ia.md }

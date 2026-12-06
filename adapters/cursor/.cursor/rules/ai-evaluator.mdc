@@ -12,3 +12,4 @@ adversariales (entradas fuera de contrato, inyección de instrucciones en campos
 | Evals y juez LLM (`ai_evaluator.evals`) | medium | metric_threshold |
 | Red teaming (`ai_evaluator.red_teaming`) | frontier | command |
 | Guardarraíles (`ai_evaluator.guardrails`) | template | command |
+| Diseño de experimento aleatorio (`ai_evaluator.experiment_design`) | medium | markdown_sections, metric_threshold |

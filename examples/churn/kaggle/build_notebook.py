@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent / "project"
 SRC = PROJECT / "src" / "churn"
 OUT = HERE / "predicting-is-not-deciding.ipynb"
-MODULES = ["data.py", "features.py", "decision.py", "train.py"]
+MODULES = ["data.py", "features.py", "decision.py", "train.py", "ltv.py", "uplift.py"]
 
 
 def strip_module(path: Path) -> str:
@@ -145,11 +145,36 @@ ax.set_title("Where the model pays off depends on cost and success rate")
 ax.legend()
 plt.show()'''
 
+RUN_LTV = '''x_all, _ = split_xy(df)
+p_all = model.predict_proba(x_all)[:, 1]
+value_all = ltv(df["MonthlyCharges"].to_numpy(dtype=float), p_all)
+pd.Series(value_all).describe(percentiles=[0.1, 0.5, 0.9]).round(1)'''
+
+RUN_UPLIFT = '''# SIMULATED experiment: invented effects, used only to show the method.
+uplift_result = run(df)
+print(uplift_result["warning"])
+pd.Series(uplift_result["segments_true"], name="customers (simulated truth)")'''
+
+RUN_SEGMENTS = '''pd.DataFrame(uplift_result["learner_selection_ips"]).T.assign(
+    true_value_eur=pd.Series(uplift_result["true_value_by_learner_eur"]))'''
+
+RUN_POLICIES = '''pol = pd.DataFrame({
+    "value_eur (vs doing nothing)": uplift_result["policy_value_eur"],
+    "sleeping dogs contacted": uplift_result["sleeping_dogs_contacted"],
+})
+print("actions chosen by the uplift policy:", uplift_result["actions_uplift"])
+pol'''
+
+RUN_DESIGN = '''pd.Series(uplift_result["experiment_design"])'''
+
+RUN_FAIRNESS = '''pd.Series(uplift_result["fairness"])'''
+
 SAVE = '''summary = {
     "best": metrics["best"],
     "lift_over_dummy_roc_auc": metrics["lift_over_dummy_roc_auc"],
     "calibration_max_gap": metrics["calibration_max_gap"],
     "decision": {k: v for k, v in metrics["decision"].items() if k != "assumptions"},
+    "uplift": {k: uplift_result[k] for k in ("policy_value_eur", "experiment_design")},
 }
 (OUTPUT / "notebook_metrics.json").write_text(json.dumps(summary, indent=2))
 summary["best"]'''
@@ -181,6 +206,21 @@ def build() -> Path:
         new_markdown_cell(s["When does the model actually pay off? Sensitivity"]),
         new_code_cell(RUN_SENSITIVITY),
         new_code_cell(RUN_SENS_PLOT),
+        new_markdown_cell("# Part 2. Whose decision changes if we act?"),
+        new_markdown_cell(s["Who is missing from this data"]),
+        new_markdown_cell(s["What a customer is worth (LTV)"]),
+        new_code_cell(RUN_LTV),
+        new_markdown_cell(s["Four kinds of customers"]),
+        new_markdown_cell(s["Why the actions must be random"]),
+        new_markdown_cell(s["A simulated experiment (clearly labelled)"]),
+        new_code_cell(RUN_UPLIFT),
+        new_code_cell(RUN_SEGMENTS),
+        new_markdown_cell(s["Which action for whom"]),
+        new_code_cell(RUN_POLICIES),
+        new_markdown_cell(s["Designing the real experiment"]),
+        new_code_cell(RUN_DESIGN),
+        new_markdown_cell(s["Risks of acting per customer"]),
+        new_code_cell(RUN_FAIRNESS),
         new_markdown_cell(s["How this notebook was built: a team of agents"]),
         new_markdown_cell(s["Limitations"]),
         new_code_cell(SAVE),

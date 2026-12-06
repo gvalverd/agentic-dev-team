@@ -1,0 +1,76 @@
+{
+  "warning": "Experimento SIMULADO con efectos supuestos: enseña el método, no describe clientes reales.",
+  "customers": 7043,
+  "segments_true": {
+    "seguro": 2378,
+    "perdido": 467,
+    "persuadible": 3486,
+    "perro_dormido": 712
+  },
+  "ltv_eur": {
+    "mean": 227.47,
+    "p10": 19.15,
+    "p90": 680.79
+  },
+  "experiment_rows": 42258,
+  "policy_value_eur": {
+    "nadie": 0.0,
+    "oferta_a_todos": -56242.91,
+    "oferta_a_los_de_mas_riesgo": -20974.37,
+    "uplift_estimado": 2723.95,
+    "oraculo": 6508.47
+  },
+  "uplift_vs_churn_targeting_eur": 23698.32,
+  "uplift_share_of_oracle": 0.419,
+  "learner_selected": "segmentos",
+  "learner_selection_ips": {
+    "t_learner": {
+      "margin_eur": 20,
+      "ips_value_eur": 1840.95
+    },
+    "segmentos": {
+      "margin_eur": 0,
+      "ips_value_eur": 16877.38
+    }
+  },
+  "true_value_by_learner_eur": {
+    "t_learner": -1136.0,
+    "segmentos": 2723.95
+  },
+  "safety_margin_eur": 0,
+  "ips_value_by_margin_eur": {
+    "0": 16877.38,
+    "1": 11466.23,
+    "2": 5347.24,
+    "5": 1224.4,
+    "10": 0.0,
+    "20": 0.0
+  },
+  "actions_uplift": {
+    "none": 3239,
+    "retention_offer": 6,
+    "priority_service": 3798,
+    "care_call": 0
+  },
+  "sleeping_dogs_contacted": {
+    "nadie": 0,
+    "oferta_a_todos": 712,
+    "oferta_a_los_de_mas_riesgo": 308,
+    "uplift_estimado": 0,
+    "oraculo": 0
+  },
+  "fairness": {
+    "extra_action_rate_senior": 0.563,
+    "extra_action_rate_non_senior": 0.5357,
+    "nobody_below_standard_service": true
+  },
+  "experiment_design": {
+    "base_churn_rate": 0.2654,
+    "min_detectable_uplift": 0.03,
+    "alpha": 0.05,
+    "power": 0.8,
+    "customers_per_arm": 3270,
+    "arms": 4,
+    "total_customers": 13080
+  }
+}

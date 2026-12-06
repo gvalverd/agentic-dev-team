@@ -74,21 +74,25 @@ Generada con `agentic explain examples/churn/backlog.yaml`:
 | T14 Informe de complejidad | `reviewer_security.refactor_detection` | none | `util:complexity_report` | en `complexity.json`: max_function_lines <= 60 |
 | T16 Contrato Pydantic y API FastAPI | `software_architect.api_contract` | medium | `agent_cli` | `python -m pytest examples/churn/project/tests -q -k contract` devuelve 0 |
 | T23 Atributos sensibles en el modelo guardado | `compliance.personal_data` | none | `util:pii_scan` | en `compliance.json`: sensitive_features_in_model == 0 |
+| T35 Valor del cliente (LTV) con la probabilidad mensual de baja | `developer.complex_code` | frontier | `agent_cli` | `python -m ruff check examples/churn/project` devuelve 0<br>`python -m pytest examples/churn/project/tests -q` devuelve 0 |
 | T13 Calibración y coste frente a políticas triviales | `ai_evaluator.evals` | medium | `llm` | en `metrics.json`: decision.saving_vs_best_naive > 0; calibration_max_gap <= 0.1 |
 | T17 Herramienta MCP predict_churn_risk | `ai_engineer.prompts_mcp` | medium | `agent_cli` | `python -m pytest examples/churn/project/tests -q -k mcp` devuelve 0 |
 | T18 Entradas fuera de contrato e inyección | `ai_evaluator.red_teaming` | frontier | `llm` | `python -m pytest examples/churn/project/tests -q -k adversarial` devuelve 0 |
 | T19 Límites de la probabilidad en extremos | `ai_evaluator.guardrails` | template | `template:ml_tabular` | `python -m pytest examples/churn/project/tests -q -k guardrail` devuelve 0 |
 | T20 Latencia p95 de /predict | `qa.load_perf` | template | `template:ml_tabular` | en `perf.json`: p95_ms <= 200 |
+| T36 Experimento simulado, aprendices de uplift y política por cliente | `ai_engineer.uplift` | frontier | `agent_cli` | `python -m pytest examples/churn/project/tests -q -k uplift` devuelve 0<br>en `uplift.json`: uplift_vs_churn_targeting_eur > 0; policy_value_eur.uplift_estimado > 0; sleeping_dogs_contacted.uplift_estimado <= 0; fairness.nobody_below_standard_service == True |
 | T15 Riesgos funcionales de la decisión | `manager.functional_risk` | medium | `llm` | secciones: Riesgo, Probabilidad, Impacto, Mitigación |
 | T21 Reglas de seguridad y búsqueda de secretos | `reviewer_security.security_risk` | frontier | `llm` | `python -m ruff check examples/churn/project --select S` devuelve 0<br>ningún fichero con 3 patrones de secretos |
 | T28 Suite completa del proyecto | `qa.run_tests` | none | `util:run_tests` | `python -m pytest examples/churn/project/tests -q` devuelve 0 |
-| T31 Narrativa del notebook: de la predicción a la decisión | `product.publication_narrative` | medium | `llm` | secciones: Predicting is not deciding, Validating, Calibration, decision, Sensitivity, team of agents, Limitations<br>juez LLM, rúbrica `publicacion.yaml`, mínimo 4<br>aprobación humana registrada |
+| T37 Diseño del experimento aleatorio real | `ai_evaluator.experiment_design` | medium | `llm` | secciones: Hipótesis, Brazos, Asignación aleatoria, Tamaño de muestra, Métrica principal, Grupo de control, Análisis, Ética<br>en `uplift.json`: experiment_design.customers_per_arm > 0 |
+| T38 Riesgos de IA de las acciones por cliente | `compliance.ai_risk` | frontier | `llm` | secciones: Delimitación del sistema, Escenarios, Fichas de riesgo, Riesgos de ejecución, Plan de validación, Limitaciones<br>aprobación humana registrada |
 | T22 Revisión de código del servicio | `reviewer_security.code_review` | frontier | `llm` | juez LLM, rúbrica `revision_codigo.yaml`, mínimo 4 |
+| T31 Narrativa del notebook: de la predicción a la decisión | `product.publication_narrative` | medium | `llm` | secciones: Predicting is not deciding, Validating, Calibration, decision, Sensitivity, team of agents, Limitations<br>juez LLM, rúbrica `publicacion.yaml`, mínimo 4<br>aprobación humana registrada |
+| T29 Commits convencionales y CI | `devops.commits_ci` | none | `util:git_flow` | todos los commits siguen Conventional Commits<br>existen: `ci.yml` |
 | T32 Notebook autocontenido generado desde el código | `developer.notebook` | none | `util:build_notebook` | `python examples/churn/kaggle/check_notebook.py` devuelve 0<br>en `kaggle_check.json`: error_outputs == 0; max_abs_diff <= 0.001 |
 | T33 Licencia y atribución de datos y código | `compliance.license_attribution` | none | `util:license_check` | secciones: Licencia y atribución<br>aprobación humana registrada |
-| T29 Commits convencionales y CI | `devops.commits_ci` | none | `util:git_flow` | todos los commits siguen Conventional Commits<br>existen: `ci.yml` |
-| T34 Subida privada con la CLI de Kaggle | `devops.publish_kaggle` | none | `util:kaggle_push` | existen: `kernel-metadata.json`, `predicting-is-not-deciding.ipynb`<br>ningún fichero con 2 patrones de secretos<br>aprobación humana registrada |
 | T30 Informe de estado para negocio | `manager.docs_comms` | small | `llm` | secciones: Qué se ha hecho, Qué falta, Riesgos |
+| T34 Subida privada con la CLI de Kaggle | `devops.publish_kaggle` | none | `util:kaggle_push` | existen: `kernel-metadata.json`, `predicting-is-not-deciding.ipynb`<br>ningún fichero con 2 patrones de secretos<br>aprobación humana registrada |
 
 ## Pruébalo
 
