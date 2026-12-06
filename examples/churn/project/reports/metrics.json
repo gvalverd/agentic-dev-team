@@ -1,0 +1,124 @@
+{
+  "trained_at": "2026-12-06T10:01:50+00:00",
+  "rows_train": 5634,
+  "rows_test": 1409,
+  "features": [
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "candidates": {
+    "dummy": {
+      "cv_roc_auc_mean": 0.5,
+      "cv_roc_auc_std": 0.0
+    },
+    "logistic": {
+      "cv_roc_auc_mean": 0.8463,
+      "cv_roc_auc_std": 0.0125
+    },
+    "hist_gb": {
+      "cv_roc_auc_mean": 0.8458,
+      "cv_roc_auc_std": 0.0109
+    }
+  },
+  "best": {
+    "name": "logistic",
+    "cv_roc_auc_mean": 0.8463,
+    "cv_roc_auc_std": 0.0125,
+    "test_roc_auc": 0.8422,
+    "test_pr_auc": 0.635,
+    "test_brier": 0.1379
+  },
+  "lift_over_dummy_roc_auc": 0.3463,
+  "calibration_by_decile": [
+    {
+      "decile": 0,
+      "predicted": 0.0057,
+      "observed": 0.0142,
+      "n": 141
+    },
+    {
+      "decile": 1,
+      "predicted": 0.0201,
+      "observed": 0.0071,
+      "n": 141
+    },
+    {
+      "decile": 2,
+      "predicted": 0.045,
+      "observed": 0.0355,
+      "n": 141
+    },
+    {
+      "decile": 3,
+      "predicted": 0.0864,
+      "observed": 0.1206,
+      "n": 141
+    },
+    {
+      "decile": 4,
+      "predicted": 0.1519,
+      "observed": 0.1631,
+      "n": 141
+    },
+    {
+      "decile": 5,
+      "predicted": 0.2316,
+      "observed": 0.2429,
+      "n": 140
+    },
+    {
+      "decile": 6,
+      "predicted": 0.3442,
+      "observed": 0.3404,
+      "n": 141
+    },
+    {
+      "decile": 7,
+      "predicted": 0.473,
+      "observed": 0.3972,
+      "n": 141
+    },
+    {
+      "decile": 8,
+      "predicted": 0.5938,
+      "observed": 0.5887,
+      "n": 141
+    },
+    {
+      "decile": 9,
+      "predicted": 0.726,
+      "observed": 0.7447,
+      "n": 141
+    }
+  ],
+  "calibration_max_gap": 0.0758,
+  "decision": {
+    "assumptions": {
+      "contact_cost_eur": 10,
+      "retention_success_rate": 0.3,
+      "value_months": 12,
+      "value_column": "MonthlyCharges"
+    },
+    "cost_policy_eur": 239755.2,
+    "cost_contact_everyone_eur": 242695.16,
+    "cost_contact_nobody_eur": 326578.8,
+    "saving_vs_best_naive": 2939.96,
+    "contact_rate": 0.7175
+  }
+}
