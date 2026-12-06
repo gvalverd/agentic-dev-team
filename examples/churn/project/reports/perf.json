@@ -1,0 +1,6 @@
+{
+  "requests": 300,
+  "p50_ms": 5.86,
+  "p95_ms": 6.28,
+  "note": "Medido en proceso con TestClient; no sustituye a una prueba de carga en red."
+}
