@@ -12,7 +12,7 @@ por dentro. Cada capítulo termina con algo que puedes ejecutar.
 | 5 | [Plantillas y utilidades sin IA](05-plantillas-y-utilidades.md) | Jinja, extraer plantillas, AST |
 | 6 | [Agentes en Claude Code, Codex y Cursor](06-adaptadores.md) | Subagentes, hooks, comandos, AGENTS.md, reglas |
 | 7 | [Ramas en paralelo y worktrees](07-ramas-y-worktrees.md) | git worktree, Conventional Commits, orden de fusión |
-| 8 | [Validación de cada tarea](08-validacion.md) | Los 9 validadores y la tabla de las 30 tareas |
+| 8 | [Validación de cada tarea](08-validacion.md) | Los 9 validadores y la tabla de las 34 tareas |
 | 9 | [El modelo de churn](09-modelo-churn.md) | Validación cruzada, calibración, de probabilidad a decisión |
 | 10 | [Servicio: API y MCP](10-api-y-mcp.md) | Contratos Pydantic, FastAPI, MCP, red teaming |
 | 11 | [Observabilidad](11-observabilidad.md) | Logs JSON, ECS, Filebeat, Elastic, Grafana |

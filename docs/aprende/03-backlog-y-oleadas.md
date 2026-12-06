@@ -30,7 +30,7 @@ Las dependencias forman un grafo dirigido sin ciclos. El algoritmo de Kahn
 3. Y así hasta terminar. Si en una vuelta no queda ninguna tarea lista, hay un ciclo.
 
 Todas las tareas de una oleada **pueden ir en paralelo**. En el caso de churn,
-30 tareas se ordenan en 13 oleadas; la más ancha tiene 5 tareas.
+34 tareas se ordenan en 13 oleadas; la más ancha tiene 5 tareas.
 
 ## Pruébalo
 
