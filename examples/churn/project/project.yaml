@@ -1,0 +1,26 @@
+# Configuración del caso. La plantilla ml_tabular lee todo de aquí:
+# cambiar de caso de uso es, sobre todo, cambiar este fichero.
+name: churn
+dataset:
+  url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+  source: "IBM, telco-customer-churn-on-icp4d (repositorio con licencia Apache 2.0). También en Kaggle como 'Telco Customer Churn'."
+  local_path: data/raw/telco.csv
+  expected_rows: 7043
+# Contrato del fichero de entrada: columnas en orden.
+columns: [customerID, gender, SeniorCitizen, Partner, Dependents, tenure, PhoneService,
+          MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection,
+          TechSupport, StreamingTV, StreamingMovies, Contract, PaperlessBilling, PaymentMethod,
+          MonthlyCharges, TotalCharges, Churn]
+numeric_columns: [SeniorCitizen, tenure, MonthlyCharges]
+id_column: customerID
+target: { column: Churn, positive: "Yes", values: ["Yes", "No"] }
+numeric_coerce: [TotalCharges]          # llega como texto con 11 blancos
+# Atributos que el modelo NO puede usar (RGPD, no discriminación). Se registran, no se usan.
+sensitive_features: [gender]
+# Supuestos de negocio para decidir a quién contactar. SON HIPOTÉTICOS: ajústalos con negocio.
+decision:
+  contact_cost_eur: 10
+  retention_success_rate: 0.30          # probabilidad de retener si se contacta a quien se iba
+  value_months: 12                      # meses de cuota que se pierden si el cliente se va
+  value_column: MonthlyCharges
+split: { test_size: 0.2, random_state: 42, cv_folds: 5 }
