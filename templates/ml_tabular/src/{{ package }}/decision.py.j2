@@ -50,3 +50,28 @@ def evaluate_policy(p: np.ndarray, y: np.ndarray, value: np.ndarray) -> dict:
         "saving_vs_best_naive": round(best_naive - policy, 2),
         "contact_rate": round(float(should_contact(p, value).mean()), 4),
     }
+
+
+def sensitivity(p: np.ndarray, y: np.ndarray, value: np.ndarray,
+                contact_costs: list[float], success_rates: list[float]) -> list[dict]:
+    """Ahorro de la política frente a la mejor trivial para varios supuestos de negocio.
+
+    Responde a la pregunta que importa antes de desplegar: ¿en qué rango de costes y
+    tasas de éxito aporta algo el modelo? Si el contacto es muy barato, llamar a todos
+    es casi igual de bueno; si es caro, el modelo marca la diferencia.
+    """
+    rows = []
+    for c in contact_costs:
+        for s in success_rates:
+            contact = p * s * value > c
+            def cost(mask: np.ndarray, c: float = c, s: float = s) -> float:
+                return float(np.where(mask, c + y * (1 - s) * value, y * value).sum())
+            policy = cost(contact)
+            everyone = cost(np.ones_like(contact))
+            nobody = cost(np.zeros_like(contact))
+            rows.append({"contact_cost_eur": c, "retention_success_rate": s,
+                         "contact_rate": round(float(contact.mean()), 4),
+                         "saving_vs_best_naive_eur": round(min(everyone, nobody) - policy, 2),
+                         "saving_vs_best_naive_pct": round(
+                             100 * (min(everyone, nobody) - policy) / min(everyone, nobody), 2)})
+    return rows

@@ -39,3 +39,16 @@ def test_pipeline_policy_never_worse_than_naive_when_perfect():
     res = evaluate_policy(y.astype(float), y, value)
     assert res["saving_vs_best_naive"] >= 0
     assert realised_cost(np.zeros(4, bool), y, value) == 1000.0
+
+
+def test_pipeline_sensitivity_model_matters_more_when_contact_is_expensive():
+    from churn.decision import sensitivity
+
+    rng = np.random.default_rng(0)
+    y = rng.integers(0, 2, 2000)
+    p = np.clip(y * 0.6 + rng.random(2000) * 0.4, 0, 1)   # modelo informativo
+    value = np.full(2000, 600.0)
+    rows = sensitivity(p, y, value, [5, 80], [0.3])
+    cheap, expensive = rows
+    assert expensive["contact_rate"] < cheap["contact_rate"]
+    assert expensive["saving_vs_best_naive_eur"] > cheap["saving_vs_best_naive_eur"]
