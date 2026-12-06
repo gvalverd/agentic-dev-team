@@ -1,0 +1,43 @@
+[project]
+name = "agentic-dev-team"
+version = "0.1.0"
+description = "Un equipo de desarrollo completo orquestado con agentes: enrutado por tamaño de modelo, plantillas, validación y observabilidad."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Gabriel Valverde Castilla" }]
+dependencies = [
+  "pyyaml>=6",
+  "pydantic>=2",
+  "httpx>=0.27",
+  "jinja2>=3",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+agentic = "agentic_team.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_team"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "UP"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
