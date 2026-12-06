@@ -1,0 +1,67 @@
+{
+  "functions": 29,
+  "max_function_lines": 36,
+  "max_cyclomatic_approx": 8,
+  "top_candidates": [
+    {
+      "file": "churn/train.py",
+      "function": "train",
+      "lines": 36,
+      "cyclomatic_approx": 2
+    },
+    {
+      "file": "churn/data.py",
+      "function": "check_schema",
+      "lines": 17,
+      "cyclomatic_approx": 8
+    },
+    {
+      "file": "churn/quality.py",
+      "function": "report",
+      "lines": 15,
+      "cyclomatic_approx": 1
+    },
+    {
+      "file": "churn/train.py",
+      "function": "main",
+      "lines": 15,
+      "cyclomatic_approx": 1
+    },
+    {
+      "file": "churn/data.py",
+      "function": "clean",
+      "lines": 13,
+      "cyclomatic_approx": 2
+    },
+    {
+      "file": "churn/perf.py",
+      "function": "measure",
+      "lines": 13,
+      "cyclomatic_approx": 2
+    },
+    {
+      "file": "churn/decision.py",
+      "function": "evaluate_policy",
+      "lines": 13,
+      "cyclomatic_approx": 1
+    },
+    {
+      "file": "churn/data.py",
+      "function": "download",
+      "lines": 11,
+      "cyclomatic_approx": 4
+    },
+    {
+      "file": "churn/service.py",
+      "function": "score",
+      "lines": 11,
+      "cyclomatic_approx": 1
+    },
+    {
+      "file": "churn/mcp_server.py",
+      "function": "predict_churn_risk",
+      "lines": 10,
+      "cyclomatic_approx": 2
+    }
+  ]
+}
