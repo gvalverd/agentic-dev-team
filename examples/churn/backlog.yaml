@@ -66,6 +66,17 @@ stories:
       - "Dado el modelo guardado, cuando se inspeccionan sus variables, entonces no incluye género, identificadores ni la variable objetivo"
       - "Dado el repositorio, cuando se ejecuta la CI, entonces pasan ruff con reglas de seguridad y los tests, y no hay secretos"
 
+  - id: HU-06
+    title: Publicación en Kaggle
+    as_a: autor del caso
+    i_want: publicar en Kaggle un notebook centrado en la decisión y la validación
+    so_that: la comunidad vea lo que lo diferencia de un modelo de churn más
+    points: 5
+    acceptance:
+      - "Dado el notebook generado, cuando se ejecuta de principio a fin sin internet, entonces no hay errores y sus métricas coinciden con reports/metrics.json con diferencia máxima 0,001"
+      - "Dada la narrativa, cuando se revisa, entonces cubre decisión, validación, calibración, sensibilidad, cumplimiento, cómo se construyó y limitaciones"
+      - "Dado el metadata, cuando se sube a Kaggle, entonces el notebook es privado hasta que una persona apruebe hacerlo público"
+
 tasks:
   # ----------------------------------------------------------------- definición (antes de Jira)
   - { id: T01, story: HU-00, role: product, task: functional_doc, branch: docs/definicion,
@@ -161,3 +172,18 @@ tasks:
   - { id: T30, story: HU-05, role: manager, task: docs_comms, branch: docs/estado,
       depends_on: [T29], title: "Informe de estado para negocio", points: 1,
       output: examples/churn/docs/05-estado.md }
+
+  # ----------------------------------------------------------------- publicación (HU-06)
+  - { id: T31, story: HU-06, role: product, task: publication_narrative, branch: feat/kaggle,
+      depends_on: [T13, T23], title: "Narrativa del notebook: de la predicción a la decisión", points: 2,
+      output: examples/churn/kaggle/narrative.md }
+  - { id: T32, story: HU-06, role: developer, task: notebook, branch: feat/kaggle,
+      depends_on: [T31], title: "Notebook autocontenido generado desde el código", points: 2,
+      run: "python examples/churn/kaggle/build_notebook.py" }
+  - { id: T33, story: HU-06, role: compliance, task: license_attribution, branch: feat/kaggle,
+      depends_on: [T31], title: "Licencia y atribución de datos y código", points: 1,
+      output: examples/churn/kaggle/README.md }
+  - { id: T34, story: HU-06, role: devops, task: publish_kaggle, branch: feat/kaggle,
+      depends_on: [T32, T33], title: "Subida privada con la CLI de Kaggle", points: 1,
+      output: examples/churn/kaggle,
+      run: "kaggle kernels push -p examples/churn/kaggle" }
