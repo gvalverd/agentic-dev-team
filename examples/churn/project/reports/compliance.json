@@ -1,0 +1,29 @@
+{
+  "features_used": [
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "forbidden": [
+    "Churn",
+    "customerID",
+    "gender"
+  ],
+  "sensitive_features_in_model": 0,
+  "violations": []
+}
