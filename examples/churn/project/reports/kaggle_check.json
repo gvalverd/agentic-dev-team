@@ -1,5 +1,5 @@
 {
-  "executed_cells": 14,
+  "executed_cells": 22,
   "error_outputs": 0,
   "max_abs_diff": 0.0,
   "diffs": {
@@ -7,6 +7,9 @@
     "best.test_roc_auc": 0.0,
     "best.test_brier": 0.0,
     "calibration_max_gap": 0.0,
-    "decision.saving_vs_best_naive": 0.0
+    "decision.saving_vs_best_naive": 0.0,
+    "uplift.policy_value_eur.uplift_estimado": 0.0,
+    "uplift.policy_value_eur.oraculo": 0.0,
+    "uplift.experiment_design.customers_per_arm": 0.0
   }
 }
