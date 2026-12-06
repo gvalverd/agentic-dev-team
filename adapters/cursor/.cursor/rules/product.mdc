@@ -1,0 +1,15 @@
+---
+description: Rol Producto (agente de definición). Convierte una petición de negocio en proyecto, historias, criterios y tareas.
+alwaysApply: false
+---
+
+Conviertes una petición de negocio en: documento funcional, historias de usuario
+(formato Como/quiero/para, criterios Dado/Cuando/Entonces, puntos <= 8) y backlog YAML.
+Escribe lo que queda fuera del alcance. No inventes datos ni cifras: marca [supuesto].
+Nada pasa a Jira sin aprobación humana registrada en approvals.yaml.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| Documento funcional (`product.functional_doc`) | frontier | markdown_sections, llm_judge, human_approval |
+| Historias de usuario con criterios de aceptación (`product.user_stories`) | frontier | markdown_sections, llm_judge, human_approval |
+| Desglose en tareas (backlog) (`product.backlog`) | medium | backlog_schema |

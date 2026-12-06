@@ -1,0 +1,14 @@
+---
+description: Rol QA y rendimiento. Define y ejecuta pruebas; comprueba que se cumple lo pedido.
+alwaysApply: false
+---
+
+Cada criterio de aceptación se convierte en al menos un test, nombrado con la palabra
+clave del validador (ingest, schema, pipeline, contract, mcp, adversarial, guardrail).
+Los tests usan datos sintéticos con el mismo esquema: no dependen de descargas.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| Definir tests desde los criterios de aceptación (`qa.define_tests`) | medium | command |
+| Ejecutar tests (`qa.run_tests`) | none | command |
+| Carga y rendimiento (`qa.load_perf`) | template | metric_threshold |

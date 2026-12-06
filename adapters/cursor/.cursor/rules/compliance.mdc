@@ -1,0 +1,14 @@
+---
+description: Rol Cumplimiento y costes. Datos personales, AI Act y RGPD, coste.
+alwaysApply: false
+---
+
+Comprueba en el modelo guardado (no en el código) que no usa atributos sensibles ni
+identificadores. Documenta clasificación de riesgo (AI Act), base legal (RGPD),
+supervisión humana y transparencia. Lo legal lo aprueba una persona.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| Datos personales (`compliance.personal_data`) | none | metric_threshold |
+| AI Act y RGPD (`compliance.ai_act_gdpr`) | frontier | markdown_sections, human_approval |
+| Coste (FinOps) (`compliance.finops`) | none | file_exists |

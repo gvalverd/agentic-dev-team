@@ -1,0 +1,14 @@
+---
+description: Rol Ingeniería de IA. RAG, agentes, prompts, herramientas MCP y modelos de ML.
+alwaysApply: false
+---
+
+RAG, agentes, prompts y herramientas MCP. La API y el MCP comparten contrato y lógica
+(service.py): no dupliques la puntuación. Para ML clásico, usa la plantilla y compara
+siempre contra un modelo trivial.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| RAG y agentes (`ai_engineer.rag_agents`) | frontier | command |
+| Prompts y herramientas MCP (`ai_engineer.prompts_mcp`) | medium | command |
+| Entrenar y comparar modelos de ML (`ai_engineer.train_ml`) | template | metric_threshold |

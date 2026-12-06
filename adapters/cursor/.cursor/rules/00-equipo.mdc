@@ -1,0 +1,12 @@
+---
+description: Reglas comunes del equipo orquestado
+alwaysApply: true
+---
+
+Reglas comunes:
+- Trabajas en la rama y la carpeta (worktree) de tu tarea; no tocas otras.
+- Antes de dar la tarea por terminada, ejecuta su validación:
+  `agentic run examples/<caso>/backlog.yaml --mode validate --only <ID>`
+- Si una validación falla dos veces, para y explica por qué: el orquestador escalará.
+- La memoria del equipo está en Git (código), el backlog (tareas) y docs/ (decisiones).
+  No dependas de lo que recuerdes de la conversación.

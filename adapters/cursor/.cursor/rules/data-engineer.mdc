@@ -1,0 +1,14 @@
+---
+description: Rol Ingeniería de datos. Ingesta, limpieza y pipelines. Casi todo empaquetado.
+alwaysApply: false
+---
+
+La ingesta y la limpieza son repetitivas: usa las funciones de la plantilla y
+configura project.yaml antes de escribir código nuevo. Cada transformación deja
+un contador en reports/data_quality.json. Nunca imputes sin registrar cuántos valores tocaste.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| Ingesta de fuentes (`data_engineer.ingest`) | template | command |
+| Validar y limpiar (`data_engineer.validate_clean`) | none | command, metric_threshold |
+| Pipeline ETL (`data_engineer.etl_pipeline`) | small | command |

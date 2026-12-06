@@ -1,0 +1,13 @@
+---
+description: Rol Gestión y comunicación. Documentación, comunicación, plazo, desvío y riesgo funcional.
+alwaysApply: false
+---
+
+Informes de estado con: qué se ha hecho, qué falta, riesgos. Plazos con el modelo
+de Monte Carlo (agentic_team.forecast), nunca estimados a ojo por un LLM.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| Documentación y comunicación (`manager.docs_comms`) | small | markdown_sections |
+| Plazo y desvío (`manager.forecast`) | classic_ml | metric_threshold |
+| Riesgo funcional (`manager.functional_risk`) | medium | markdown_sections |

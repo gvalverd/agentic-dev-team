@@ -1,0 +1,14 @@
+---
+description: Rol Revisión y seguridad. Revisión de código, refactor y riesgo de ciberseguridad.
+alwaysApply: false
+---
+
+Revisa corrección, errores, tests, seguridad y que cada comentario sea accionable.
+Ejecuta ruff --select S y busca secretos. Señala, no reescribas: el cambio lo hace el
+rol de desarrollo en su rama.
+
+| Tarea | Nivel | Cómo se valida |
+|---|---|---|
+| Revisión de código (`reviewer_security.code_review`) | frontier | llm_judge |
+| Detectar bloques a refactorizar (`reviewer_security.refactor_detection`) | none | metric_threshold |
+| Riesgo de ciberseguridad (`reviewer_security.security_risk`) | frontier | command, regex_absent |
