@@ -31,5 +31,5 @@ jobs:
       - name: Validación de tareas que no dependen de datos ni modelos
         run: >
           agentic run examples/churn/backlog.yaml --mode validate
-          --only T01,T02,T03,T05,T06,T07,T10,T14,T15,T21,T22,T24,T25,T26,T27,T29,T30
+          --only T01,T02,T03,T05,T06,T07,T10,T14,T15,T21,T22,T24,T25,T26,T27,T29,T30,T31,T33,T34
           --approvals examples/churn/approvals.yaml --log runs/ci.jsonl --strict
