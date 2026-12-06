@@ -1,0 +1,12 @@
+{
+  "executed_cells": 14,
+  "error_outputs": 0,
+  "max_abs_diff": 0.0,
+  "diffs": {
+    "best.cv_roc_auc_mean": 0.0,
+    "best.test_roc_auc": 0.0,
+    "best.test_brier": 0.0,
+    "calibration_max_gap": 0.0,
+    "decision.saving_vs_best_naive": 0.0
+  }
+}
