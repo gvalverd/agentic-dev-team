@@ -18,6 +18,7 @@ commit. Commits con Conventional Commits (feat:, fix:, test:, docs:, refactor:, 
 | Código complejo (`developer.complex_code`) | frontier | command, command |
 | Interfaz y gráficos (`developer.ui_charts`) | medium | file_exists |
 | Dependencias y licencias (`developer.dependencies`) | none | command |
+| Notebook generado desde el código (`developer.notebook`) | none | command, metric_threshold |
 
 Reglas comunes:
 - Trabajas en la rama y la carpeta (worktree) de tu tarea; no tocas otras.

@@ -26,6 +26,7 @@ Nada pasa a Jira sin aprobación humana registrada en approvals.yaml.
 | Documento funcional (`product.functional_doc`) | frontier | markdown_sections, llm_judge, human_approval |
 | Historias de usuario con criterios de aceptación (`product.user_stories`) | frontier | markdown_sections, llm_judge, human_approval |
 | Desglose en tareas (backlog) (`product.backlog`) | medium | backlog_schema |
+| Narrativa de una publicación (notebook, artículo) (`product.publication_narrative`) | medium | markdown_sections, llm_judge, human_approval |
 
 
 ## Rol: Arquitecto de software (`software_architect`)
@@ -77,6 +78,7 @@ commit. Commits con Conventional Commits (feat:, fix:, test:, docs:, refactor:, 
 | Código complejo (`developer.complex_code`) | frontier | command, command |
 | Interfaz y gráficos (`developer.ui_charts`) | medium | file_exists |
 | Dependencias y licencias (`developer.dependencies`) | none | command |
+| Notebook generado desde el código (`developer.notebook`) | none | command, metric_threshold |
 
 
 ## Rol: Ingeniería de IA (`ai_engineer`)
@@ -141,6 +143,7 @@ Infraestructura desde plantillas (templates/observability). Logs en JSON con los
 | Commits, PR y CI/CD (`devops.commits_ci`) | none | conventional_commits, file_exists |
 | Infraestructura como código (`devops.infra_as_code`) | template | file_exists |
 | Monitorización y alertas (`devops.monitoring`) | small | file_exists |
+| Publicar en Kaggle (privado primero) (`devops.publish_kaggle`) | none | file_exists, regex_absent, human_approval |
 
 
 ## Rol: Cumplimiento y costes (`compliance`)
@@ -154,6 +157,7 @@ supervisión humana y transparencia. Lo legal lo aprueba una persona.
 | Datos personales (`compliance.personal_data`) | none | metric_threshold |
 | AI Act y RGPD (`compliance.ai_act_gdpr`) | frontier | markdown_sections, human_approval |
 | Coste (FinOps) (`compliance.finops`) | none | file_exists |
+| Licencia y atribución de datos y código (`compliance.license_attribution`) | none | markdown_sections, human_approval |
 
 
 ## Rol: Gestión y comunicación (`manager`)

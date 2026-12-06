@@ -19,6 +19,7 @@ Nada pasa a Jira sin aprobación humana registrada en approvals.yaml.
 | Documento funcional (`product.functional_doc`) | frontier | markdown_sections, llm_judge, human_approval |
 | Historias de usuario con criterios de aceptación (`product.user_stories`) | frontier | markdown_sections, llm_judge, human_approval |
 | Desglose en tareas (backlog) (`product.backlog`) | medium | backlog_schema |
+| Narrativa de una publicación (notebook, artículo) (`product.publication_narrative`) | medium | markdown_sections, llm_judge, human_approval |
 
 Reglas comunes:
 - Trabajas en la rama y la carpeta (worktree) de tu tarea; no tocas otras.

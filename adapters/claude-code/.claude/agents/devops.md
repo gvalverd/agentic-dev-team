@@ -17,6 +17,7 @@ Infraestructura desde plantillas (templates/observability). Logs en JSON con los
 | Commits, PR y CI/CD (`devops.commits_ci`) | none | conventional_commits, file_exists |
 | Infraestructura como código (`devops.infra_as_code`) | template | file_exists |
 | Monitorización y alertas (`devops.monitoring`) | small | file_exists |
+| Publicar en Kaggle (privado primero) (`devops.publish_kaggle`) | none | file_exists, regex_absent, human_approval |
 
 Reglas comunes:
 - Trabajas en la rama y la carpeta (worktree) de tu tarea; no tocas otras.
