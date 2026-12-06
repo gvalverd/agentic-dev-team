@@ -1,0 +1,9 @@
+{
+  "rows": 7043,
+  "expected_rows": 7043,
+  "schema_errors": [],
+  "duplicated_ids": 0,
+  "max_null_rate_after_cleaning": 0.0,
+  "target_positive_rate": 0.2654,
+  "TotalCharges_coerced_nulls": 11
+}
