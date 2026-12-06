@@ -1,0 +1,6 @@
+# Aprobaciones humanas. El validador human_approval las lee.
+# Mientras ponga "pendiente", la tarea queda en estado pendiente aunque pase todo lo demás.
+items:
+  T01: { approved_by: pendiente, date: null }   # documento funcional
+  T02: { approved_by: pendiente, date: null }   # historias de usuario
+  T24: { approved_by: pendiente, date: null }   # cumplimiento AI Act y RGPD

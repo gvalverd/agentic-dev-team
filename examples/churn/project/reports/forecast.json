@@ -1,0 +1,11 @@
+{
+  "method": "montecarlo_velocity",
+  "history_source": "datos de ejemplo para la demostración (no proceden de un equipo real)",
+  "remaining_points": 55,
+  "p50_days": 15,
+  "p80_days": 16,
+  "p95_days": 18,
+  "planned_days": 10,
+  "prob_on_time": 0.007,
+  "deviation_p80_days": 6
+}

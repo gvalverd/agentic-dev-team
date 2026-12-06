@@ -1,0 +1,163 @@
+# Backlog del caso de churn. Generado por el agente de producto (nivel medium) desde
+# docs/02-historias-de-usuario.md y validado con `backlog_schema`.
+# En un equipo real se sincroniza con Jira; aquí es la fuente de verdad del orquestador.
+#
+#   agentic plan examples/churn/backlog.yaml --why     oleadas y motivos del enrutado
+#   agentic branches examples/churn/backlog.yaml       ramas por oleada
+#   agentic run examples/churn/backlog.yaml --mode validate --approvals examples/churn/approvals.yaml
+
+project: churn
+project_dir: examples/churn/project
+base_branch: main
+
+stories:
+  - id: HU-00
+    title: Definición del proyecto
+    as_a: responsable de negocio
+    i_want: un proyecto definido y aprobado
+    so_that: el equipo trabaje sobre lo acordado
+    points: 3
+    acceptance:
+      - "Dado el brief, cuando el agente de producto genera el documento funcional, entonces tiene todas las secciones obligatorias"
+      - "Dado el documento funcional, cuando una persona lo revisa, entonces su aprobación queda registrada antes de crear tareas"
+  - id: HU-01
+    title: Datos fiables
+    as_a: analista de retención
+    i_want: los datos de clientes validados y limpios
+    so_that: pueda confiar en lo que diga el modelo
+    points: 5
+    acceptance:
+      - "Dado el CSV de origen, cuando se ejecuta la ingesta, entonces se cargan 7043 filas con las 21 columnas del contrato y sin identificadores duplicados"
+      - "Dado TotalCharges con blancos, cuando se limpia, entonces no queda ningún nulo y el informe dice cuántos valores se corrigieron"
+  - id: HU-02
+    title: Modelo de riesgo de baja
+    as_a: responsable de retención
+    i_want: una probabilidad de baja por cliente
+    so_that: pueda priorizar a quién llamar
+    points: 8
+    acceptance:
+      - "Dado el conjunto de entrenamiento, cuando se valida con validación cruzada estratificada de 5 particiones, entonces la ROC-AUC media es al menos 0,80 y supera al modelo trivial en al menos 0,25"
+      - "Dado el conjunto de test, cuando se agrupa por deciles de probabilidad, entonces la diferencia entre probabilidad media y tasa real no supera 0,10"
+  - id: HU-03
+    title: Decisión de contacto
+    as_a: responsable de retención
+    i_want: una regla de contacto basada en coste
+    so_that: el presupuesto se gaste donde rinde
+    points: 5
+    acceptance:
+      - "Dados los supuestos de coste y valor, cuando se aplica la regla al conjunto de test, entonces el coste esperado es menor que llamar a todos y que no llamar a nadie"
+  - id: HU-04
+    title: Servicio para CRM y asistentes
+    as_a: equipo de CRM
+    i_want: una API y una herramienta MCP de puntuación
+    so_that: podamos integrarla en sistemas y asistentes
+    points: 5
+    acceptance:
+      - "Dado un cliente válido, cuando se llama a /predict, entonces se devuelve una probabilidad entre 0 y 1, la decisión y el ahorro esperado"
+      - "Dado un valor fuera de contrato o un campo desconocido, cuando se llama a /predict, entonces se responde 422 sin puntuar"
+      - "Dado el servicio en local, cuando se lanzan 300 peticiones, entonces el p95 de latencia es menor de 200 ms"
+  - id: HU-05
+    title: Cumplimiento y operación
+    as_a: delegado de protección de datos
+    i_want: que el modelo no use atributos sensibles y que todo esté trazado
+    so_that: se cumplan RGPD y AI Act
+    points: 3
+    acceptance:
+      - "Dado el modelo guardado, cuando se inspeccionan sus variables, entonces no incluye género, identificadores ni la variable objetivo"
+      - "Dado el repositorio, cuando se ejecuta la CI, entonces pasan ruff con reglas de seguridad y los tests, y no hay secretos"
+
+tasks:
+  # ----------------------------------------------------------------- definición (antes de Jira)
+  - { id: T01, story: HU-00, role: product, task: functional_doc, branch: docs/definicion,
+      title: "Documento funcional desde el brief", points: 3,
+      output: examples/churn/docs/01-documento-funcional.md }
+  - { id: T02, story: HU-00, role: product, task: user_stories, branch: docs/definicion,
+      depends_on: [T01], title: "Historias con criterios Dado/Cuando/Entonces", points: 3,
+      output: examples/churn/docs/02-historias-de-usuario.md }
+  - { id: T03, story: HU-00, role: product, task: backlog, branch: docs/definicion,
+      depends_on: [T02], title: "Desglose en tareas con rol, rama y dependencias", points: 2,
+      output: examples/churn/backlog.yaml }
+  - { id: T04, story: HU-00, role: manager, task: forecast, branch: docs/definicion,
+      depends_on: [T03], title: "Previsión de plazo (Monte Carlo)", points: 1,
+      output: examples/churn/project/reports/forecast.json,
+      run: "python -m agentic_team.forecast --backlog examples/churn/backlog.yaml --history examples/churn/history.yaml --planned-days 10 --out examples/churn/project/reports/forecast.json" }
+
+  # ----------------------------------------------------------------- arquitectura
+  - { id: T05, story: HU-01, role: software_architect, task: choose_template, branch: chore/plantilla,
+      depends_on: [T03], title: "Aplicar la plantilla ml_tabular", template: ml_tabular, points: 1 }
+  - { id: T06, story: HU-01, role: data_architect, task: data_model, branch: docs/modelo-datos,
+      depends_on: [T03], title: "Diccionario y datos sensibles", points: 2,
+      output: examples/churn/docs/03-modelo-de-datos.md }
+  - { id: T07, story: HU-04, role: software_architect, task: adr, branch: docs/adr,
+      depends_on: [T03], title: "ADR: misma lógica para API y MCP", points: 2,
+      output: examples/churn/docs/adr/0001-api-y-mcp.md }
+
+  # ----------------------------------------------------------------- datos
+  - { id: T08, story: HU-01, role: data_engineer, task: ingest, branch: feat/datos,
+      depends_on: [T05], title: "Descarga y contrato del CSV", template: ml_tabular, points: 2,
+      run: "python -m churn.data" }
+  - { id: T09, story: HU-01, role: data_engineer, task: validate_clean, branch: feat/datos,
+      depends_on: [T08], title: "Limpieza e informe de calidad", points: 2,
+      run: "python -m churn.quality" }
+
+  # ----------------------------------------------------------------- modelo y decisión
+  - { id: T10, story: HU-02, role: qa, task: define_tests, branch: test/criterios,
+      depends_on: [T05], title: "Tests desde los criterios con datos sintéticos", points: 3 }
+  - { id: T11, story: HU-02, role: ai_engineer, task: train_ml, branch: feat/modelo,
+      depends_on: [T09], title: "Comparar dummy, logística y gradient boosting", points: 5,
+      template: ml_tabular, run: "python -m churn.train" }
+  - { id: T12, story: HU-03, role: developer, task: complex_code, branch: feat/modelo,
+      depends_on: [T11], title: "Regla de contacto por coste y valor del cliente", points: 3 }
+  - { id: T13, story: HU-03, role: ai_evaluator, task: evals, branch: feat/modelo,
+      depends_on: [T12], title: "Calibración y coste frente a políticas triviales", points: 2 }
+  - { id: T14, story: HU-02, role: reviewer_security, task: refactor_detection, branch: review/refactor,
+      depends_on: [T11], title: "Informe de complejidad", points: 1,
+      run: "python -m agentic_team.utils.complexity examples/churn/project/src --out examples/churn/project/reports/complexity.json" }
+  - { id: T15, story: HU-03, role: manager, task: functional_risk, branch: docs/riesgos,
+      depends_on: [T13], title: "Riesgos funcionales de la decisión", points: 1,
+      output: examples/churn/docs/riesgo-funcional.md }
+
+  # ----------------------------------------------------------------- servicio
+  - { id: T16, story: HU-04, role: software_architect, task: api_contract, branch: feat/api,
+      depends_on: [T07, T11], title: "Contrato Pydantic y API FastAPI", points: 3 }
+  - { id: T17, story: HU-04, role: ai_engineer, task: prompts_mcp, branch: feat/mcp,
+      depends_on: [T16], title: "Herramienta MCP predict_churn_risk", points: 2 }
+  - { id: T18, story: HU-04, role: ai_evaluator, task: red_teaming, branch: test/adversarial,
+      depends_on: [T16], title: "Entradas fuera de contrato e inyección", points: 2 }
+  - { id: T19, story: HU-04, role: ai_evaluator, task: guardrails, branch: test/adversarial,
+      depends_on: [T16], title: "Límites de la probabilidad en extremos", points: 1,
+      template: ml_tabular }
+  - { id: T20, story: HU-04, role: qa, task: load_perf, branch: test/rendimiento,
+      depends_on: [T16], title: "Latencia p95 de /predict", points: 1, template: ml_tabular,
+      run: "python -m churn.perf" }
+  - { id: T21, story: HU-04, role: reviewer_security, task: security_risk, branch: review/seguridad,
+      depends_on: [T16, T17], title: "Reglas de seguridad y búsqueda de secretos", points: 2,
+      risk: high, touches: [src/churn/api.py, src/churn/mcp_server.py] }
+  - { id: T22, story: HU-04, role: reviewer_security, task: code_review, branch: review/seguridad,
+      depends_on: [T21], title: "Revisión de código del servicio", points: 2,
+      output: examples/churn/docs/revision/0001-revision-servicio.md }
+
+  # ----------------------------------------------------------------- cumplimiento y operación
+  - { id: T23, story: HU-05, role: compliance, task: personal_data, branch: chore/cumplimiento,
+      depends_on: [T11], title: "Atributos sensibles en el modelo guardado", points: 1,
+      run: "python -m churn.compliance" }
+  - { id: T24, story: HU-05, role: compliance, task: ai_act_gdpr, branch: chore/cumplimiento,
+      depends_on: [T06], title: "Clasificación AI Act y base legal", points: 2,
+      output: examples/churn/docs/04-cumplimiento.md }
+  - { id: T25, story: HU-05, role: developer, task: dependencies, branch: chore/cumplimiento,
+      depends_on: [T05], title: "Versiones mínimas y licencias", points: 1,
+      run: "python -m agentic_team.utils.deps examples/churn/project/pyproject.toml" }
+  - { id: T26, story: HU-05, role: devops, task: infra_as_code, branch: chore/observabilidad,
+      depends_on: [T05], title: "Elastic, Filebeat y Grafana desde plantilla", points: 1,
+      template: observability, template_dest: observability }
+  - { id: T27, story: HU-05, role: devops, task: monitoring, branch: chore/observabilidad,
+      depends_on: [T26], title: "Panel de Grafana del equipo de agentes", points: 1 }
+  - { id: T28, story: HU-05, role: qa, task: run_tests, branch: test/criterios,
+      depends_on: [T10, T17, T18, T19, T20], title: "Suite completa del proyecto", points: 1,
+      run: "python -m pytest examples/churn/project/tests -q" }
+  - { id: T29, story: HU-05, role: devops, task: commits_ci, branch: chore/ci,
+      depends_on: [T22, T28], title: "Commits convencionales y CI", points: 1,
+      commit_range: all }
+  - { id: T30, story: HU-05, role: manager, task: docs_comms, branch: docs/estado,
+      depends_on: [T29], title: "Informe de estado para negocio", points: 1,
+      output: examples/churn/docs/05-estado.md }
