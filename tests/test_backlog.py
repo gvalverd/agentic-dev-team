@@ -26,3 +26,11 @@ def test_acceptance_must_be_gherkin(make_backlog):
     bad = dict(STORY, acceptance=["Que funcione"])
     with pytest.raises(ValidationError, match="Dado/Cuando/Entonces"):
         Story.model_validate(bad)
+
+
+def test_acceptance_accepts_gender_and_number_variants():
+    from agentic_team.backlog import Story
+
+    ok = dict(STORY, acceptance=["Dada la narrativa, cuando se revisa, entonces cubre todo",
+                                 "Dados los supuestos, cuando se aplica, entonces ahorra"])
+    assert Story.model_validate(ok)
