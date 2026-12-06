@@ -92,6 +92,7 @@ siempre contra un modelo trivial.
 | RAG y agentes (`ai_engineer.rag_agents`) | frontier | command |
 | Prompts y herramientas MCP (`ai_engineer.prompts_mcp`) | medium | command |
 | Entrenar y comparar modelos de ML (`ai_engineer.train_ml`) | template | metric_threshold |
+| Uplift: qué acción cambia la decisión de cada cliente (`ai_engineer.uplift`) | frontier | command, metric_threshold |
 
 
 ## Rol: Evaluación de IA (`ai_evaluator`)
@@ -105,6 +106,7 @@ adversariales (entradas fuera de contrato, inyección de instrucciones en campos
 | Evals y juez LLM (`ai_evaluator.evals`) | medium | metric_threshold |
 | Red teaming (`ai_evaluator.red_teaming`) | frontier | command |
 | Guardarraíles (`ai_evaluator.guardrails`) | template | command |
+| Diseño de experimento aleatorio (`ai_evaluator.experiment_design`) | medium | markdown_sections, metric_threshold |
 
 
 ## Rol: QA y rendimiento (`qa`)
@@ -157,6 +159,7 @@ supervisión humana y transparencia. Lo legal lo aprueba una persona.
 | Datos personales (`compliance.personal_data`) | none | metric_threshold |
 | AI Act y RGPD (`compliance.ai_act_gdpr`) | frontier | markdown_sections, human_approval |
 | Coste (FinOps) (`compliance.finops`) | none | file_exists |
+| Análisis de riesgos de IA (guía basada en el MIT AI Incident Tracker) (`compliance.ai_risk`) | frontier | markdown_sections, human_approval |
 | Licencia y atribución de datos y código (`compliance.license_attribution`) | none | markdown_sections, human_approval |
 
 

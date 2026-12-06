@@ -18,6 +18,7 @@ siempre contra un modelo trivial.
 | RAG y agentes (`ai_engineer.rag_agents`) | frontier | command |
 | Prompts y herramientas MCP (`ai_engineer.prompts_mcp`) | medium | command |
 | Entrenar y comparar modelos de ML (`ai_engineer.train_ml`) | template | metric_threshold |
+| Uplift: qué acción cambia la decisión de cada cliente (`ai_engineer.uplift`) | frontier | command, metric_threshold |
 
 Reglas comunes:
 - Trabajas en la rama y la carpeta (worktree) de tu tarea; no tocas otras.

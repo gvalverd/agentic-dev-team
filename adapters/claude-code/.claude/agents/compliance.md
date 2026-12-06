@@ -18,6 +18,7 @@ supervisión humana y transparencia. Lo legal lo aprueba una persona.
 | Datos personales (`compliance.personal_data`) | none | metric_threshold |
 | AI Act y RGPD (`compliance.ai_act_gdpr`) | frontier | markdown_sections, human_approval |
 | Coste (FinOps) (`compliance.finops`) | none | file_exists |
+| Análisis de riesgos de IA (guía basada en el MIT AI Incident Tracker) (`compliance.ai_risk`) | frontier | markdown_sections, human_approval |
 | Licencia y atribución de datos y código (`compliance.license_attribution`) | none | markdown_sections, human_approval |
 
 Reglas comunes:
