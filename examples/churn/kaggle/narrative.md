@@ -162,6 +162,24 @@ generated from the repository and checked to reproduce its metrics.
 
 Repository: https://github.com/gvalverd/agentic-dev-team
 
+## What this dataset can't do
+
+It is a single snapshot: one row per customer, the services and charges at that
+moment, the accumulated tenure, and whether they left in the last month. There are
+no monthly cut-offs, no "will they leave next month" labels across history, and no
+evolution of usage, complaints or payments before leaving. So:
+
+- no time-based validation (train on the past, test on the future);
+- no early-warning signals such as falling usage or rising support calls;
+- no measure of how far ahead the model warns;
+- customer lifetime can only be approximated, because earlier leavers are missing.
+
+With real data you would build a panel of monthly cut-offs: at each cut-off, only
+active customers, features computed with information available up to that date
+(last 1, 3 and 6 months, trends, days to contract end), label = churn in the next
+30 days, many cut-offs stacked, cross-validation grouped by customer, and a
+rolling-window evaluation on the most recent cut-offs.
+
 ## Limitations
 
 - The economic assumptions are hypothetical; the sensitivity table shows how much
