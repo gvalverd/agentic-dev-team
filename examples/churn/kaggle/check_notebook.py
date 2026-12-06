@@ -25,6 +25,8 @@ REPORT = HERE.parent / "project" / "reports"
 
 KEYS = [("best", "cv_roc_auc_mean"), ("best", "test_roc_auc"), ("best", "test_brier"),
         ("calibration_max_gap",), ("decision", "saving_vs_best_naive")]
+UPLIFT_KEYS = [("policy_value_eur", "uplift_estimado"), ("policy_value_eur", "oraculo"),
+               ("experiment_design", "customers_per_arm")]
 
 
 def dig(d: dict, keys: tuple[str, ...]) -> float:
@@ -43,6 +45,9 @@ def main() -> None:
         got = json.loads((Path(out) / "notebook_metrics.json").read_text())
     ref = json.loads((REPORT / "metrics.json").read_text())
     diffs = {".".join(k): abs(dig(got, k) - dig(ref, k)) for k in KEYS}
+    up_ref = json.loads((REPORT / "uplift.json").read_text())
+    diffs.update({"uplift." + ".".join(k): abs(dig(got["uplift"], k) - dig(up_ref, k))
+                  for k in UPLIFT_KEYS})
     errors = sum(o.get("output_type") == "error" for c in nb.cells for o in c.get("outputs", []))
     result = {"executed_cells": sum(c.cell_type == "code" for c in nb.cells),
               "error_outputs": errors, "max_abs_diff": max(diffs.values()), "diffs": diffs}
