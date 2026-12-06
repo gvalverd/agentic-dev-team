@@ -222,6 +222,7 @@ def build() -> Path:
         new_markdown_cell(s["Risks of acting per customer"]),
         new_code_cell(RUN_FAIRNESS),
         new_markdown_cell(s["How this notebook was built: a team of agents"]),
+        new_markdown_cell(s["What this dataset can't do"]),
         new_markdown_cell(s["Limitations"]),
         new_code_cell(SAVE),
     ]
