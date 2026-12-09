@@ -56,28 +56,45 @@ def _run(cmd: str, root: Path) -> ExecutionResult:
     return ExecutionResult("done" if proc.returncode == 0 else "failed", tail)
 
 
+def find_template(name: str, root: Path) -> Path | None:
+    """Carpeta de la plantilla: primero la del proyecto (root/templates), después la del
+    framework. Un proyecto que usa agentic-dev-team como dependencia no copia templates/."""
+    for base in (root / "templates", REPO / "templates"):
+        if (base / name).is_dir():
+            return base / name
+    return None
+
+
 def render_template(name: str, dest: Path, context: dict[str, str], root: Path) -> ExecutionResult:
-    src = root / "templates" / name
-    if not src.exists():
-        return ExecutionResult("failed", f"no existe la plantilla {name}")
-    if dest.exists() and any(dest.iterdir()):
-        return ExecutionResult("skipped", f"{dest.relative_to(root)} ya existe; no se sobrescribe")
+    """Aplica la plantilla en dest. No sobrescribe nada: si algún fichero que generaría ya
+    existe, no escribe ninguno. El resto del contenido de dest (p. ej. data/raw con los
+    datos descargados) no impide aplicarla."""
+    src = find_template(name, root)
+    if src is None:
+        return ExecutionResult("failed", f"no existe la plantilla {name} ni en {root} ni en "
+                                         f"el framework")
     env = Environment(loader=FileSystemLoader(str(src)), undefined=StrictUndefined,  # noqa: S701
                       keep_trailing_newline=True)
-    count = 0
-    for f in src.rglob("*"):
+    plan: list[tuple[Path, Path]] = []
+    for f in sorted(src.rglob("*")):
         if f.is_dir():
             continue
         rel = f.relative_to(src)
         rel_out = Path(*(env.from_string(p).render(**context) for p in rel.parts))
-        out = dest / str(rel_out).removesuffix(".j2")
+        plan.append((rel, dest / str(rel_out).removesuffix(".j2")))
+    clashes = [out for _, out in plan if out.exists()]
+    if clashes:
+        shown = ", ".join(str(p.relative_to(dest)) for p in clashes[:5])
+        more = f" y {len(clashes) - 5} más" if len(clashes) > 5 else ""
+        return ExecutionResult("skipped", f"plantilla {name} no aplicada: ya existen "
+                                          f"{shown}{more}; no se sobrescribe")
+    for rel, out in plan:
         out.parent.mkdir(parents=True, exist_ok=True)
-        if f.suffix == ".j2":
-            out.write_text(env.get_template(str(rel)).render(**context), encoding="utf-8")
+        if rel.suffix == ".j2":
+            out.write_text(env.get_template(rel.as_posix()).render(**context), encoding="utf-8")
         else:
-            shutil.copyfile(f, out)
-        count += 1
-    return ExecutionResult("done", f"plantilla {name}: {count} ficheros")
+            shutil.copyfile(src / rel, out)
+    return ExecutionResult("done", f"plantilla {name}: {len(plan)} ficheros")
 
 
 def execute(task: Task, decision: RouteDecision, backlog: Backlog, config: Config,
